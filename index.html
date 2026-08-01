@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WSET 와인 테이스팅 표현 사전</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Sans+KR:wght@300;400;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #f0ede8;
+  color: #3a3530;
+  font-family: 'DM Sans', 'Noto Sans KR', sans-serif;
+  font-size: 13px;
+  padding: 40px 20px 80px;
+}
+
+.container { max-width: 1200px; margin: 0 auto; }
+
+header {
+  margin-bottom: 40px;
+  padding-bottom: 24px;
+  border-bottom: 1.5px solid #ddd8d2;
+}
+
+.header-top { margin-bottom: 6px; }
+
+h1 {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 1.8rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: #2e2a25;
+}
+
+.header-badge {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 3px 10px;
+  background: #2e2a25;
+  color: #f0ede8;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border-radius: 3px;
+}
+
+.header-sub {
+  margin-top: 10px;
+  font-size: 0.75rem;
+  color: #9a9088;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.lang-pills {
+  display: flex;
+  gap: 6px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.lang-pill {
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  font-weight: 500;
+  background: #e8e4de;
+  color: #6b6158;
+}
+
+/* SAT Step label */
+.sat-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 32px 0 10px;
+}
+
+.step-num {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.68rem;
+  font-weight: 600;
+  flex-shrink: 0;
+  color: #f0ede8;
+}
+
+.step-num-w { background: #b8a06a; }
+.step-num-r { background: #8b2635; }
+
+.step-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.05rem;
+  color: #2e2a25;
+}
+
+.step-rule { flex: 1; height: 1px; background: #ddd8d2; }
+
+/* Section: wine type header */
+.section { margin-bottom: 52px; }
+
+.wine-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #ddd8d2;
+}
+
+.dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+.dot-w { background: #c8a96e; }
+.dot-r { background: #8b2635; }
+
+.wine-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.15rem;
+  color: #2e2a25;
+}
+
+/* Table */
+.table-wrap {
+  border: 1px solid #ddd8d2;
+  border-radius: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 4px;
+}
+
+table {
+  min-width: 580px;
+  width: 100%;
+  border-collapse: collapse;
+  background: #f5f1ec;
+}
+
+thead tr {
+  background: #e8e4de;
+  border-bottom: 1px solid #ddd8d2;
+}
+
+thead th {
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8c8078;
+  white-space: nowrap;
+}
+
+th.th-no { width: 32px; text-align: center; color: #b8b0a8; }
+
+tbody tr {
+  border-bottom: 1px solid #e8e3dc;
+  transition: background 0.15s;
+}
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: #ece8e2; }
+
+/* Category header rows */
+tbody tr.cat-header td {
+  padding: 12px 14px 5px;
+  font-size: 0.63rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #a09890;
+  background: #eae6e0;
+  border-bottom: 1px solid #e0dbd4;
+  border-top: 1px solid #ddd8d2;
+}
+tbody tr.cat-header:first-child td { border-top: none; }
+
+td { padding: 9px 14px; vertical-align: middle; line-height: 1.5; }
+
+.td-no { text-align: center; color: #c8c0b8; font-size: 0.7rem; width: 32px; }
+.td-ko { font-family: 'Noto Sans KR', sans-serif; font-weight: 400; color: #2e2a25; min-width: 100px; }
+.td-en { font-style: italic; color: #3a3530; }
+.td-fr { color: #3a3530; }
+.td-de { color: #5a5550; }
+
+.cat-dot {
+  display: inline-block;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  margin-right: 7px;
+  vertical-align: middle;
+  position: relative; top: -1px;
+}
+
+/* Note label */
+.note {
+  display: inline-block;
+  font-size: 0.63rem;
+  padding: 1px 6px;
+  border-radius: 3px;
+  margin-left: 6px;
+  font-style: normal;
+  vertical-align: middle;
+}
+.note-red { background: rgba(139,38,53,0.1); color: #8b2635; }
+.note-w   { background: rgba(184,160,106,0.15); color: #7a6535; }
+
+footer {
+  margin-top: 48px;
+  padding-top: 18px;
+  border-top: 1px solid #ddd8d2;
+  font-size: 0.7rem;
+  color: #a09890;
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <div class="header-top">
+    <h1>Wine Tasting Lexicon</h1>
+    <div class="header-badge">WSET Systematic Approach to Tasting (SAT)</div>
+  </div>
+  <div class="header-sub">와인 테이스팅 표현 사전 · Lexique de dégustation · Weinverkostungslexikon · Lessico di degustazione</div>
+  <div class="lang-pills">
+    <span class="lang-pill">🇰🇷 한국어</span>
+    <span class="lang-pill">🇬🇧 English</span>
+    <span class="lang-pill">🇫🇷 Français</span>
+    <span class="lang-pill">🇩🇪 Deutsch</span>
+    <span class="lang-pill">🇮🇹 Italiano</span>
+  </div>
+</header>
+
+
+<!-- ═══════════════════════════════════════
+     WHITE WINE
+════════════════════════════════════════ -->
+<div class="section">
+  <div class="wine-header">
+    <span class="dot dot-w"></span>
+    <span class="wine-title">화이트 와인 · White Wine · Vin Blanc · Weißwein · Vino Bianco</span>
+  </div>
+
+  <!-- STEP 1: APPEARANCE -->
+  <div class="sat-step">
+    <div class="step-num step-num-w">1</div>
+    <div class="step-title">Appearance · 외관</div>
+    <div class="step-rule"></div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th class="th-no">#</th><th>한국어</th><th>English</th><th>Français</th><th>Deutsch</th><th>Italiano</th>
+      </tr></thead>
+      <tbody>
+        <tr class="cat-header"><td colspan="6"><span class="cat-dot" style="background:#b8a06a"></span>Clarity · 맑음</td></tr>
+        <tr><td class="td-no">1</td><td class="td-ko">맑은</td><td class="td-en">Clear</td><td class="td-fr">Limpide</td><td class="td-de">Klar</td><td class="td-it">Limpido</td></tr>
+        <tr><td class="td-no">2</td><td class="td-ko">탁한</td><td class="td-en">Hazy / Cloudy</td><td class="td-fr">Trouble / Voilé</td><td class="td-de">Trüb</td><td class="td-it">Torbido</td></tr>
+
+        <tr class="cat-header"><td colspan="6"><span class="cat-dot" style="background:#b8a06a"></span>Intensity · 색의 농도</td></tr>
+        <tr><td class="td-no">3</td><td class="td-ko">옅은</td><td class="td-en">Pale</td><td class="td-fr">Pâle</td><td class="td-de">Blass</td><td class="td-it">Pallido</td></tr>
+        <tr><td class="td-no">4</td><td class="td-ko">중간</td><td class="td-en">Medium</td><td class="td-fr">Moyen</td><td class="td-de">Mittel</td><td class="td-it">Medio</td></tr>
+        <tr><td class="td-no">5</td><td class="td-ko">진한</td><td class="td-en">Deep</td><td class="td-fr">Profond</td><td class="td-de">Tief</td><td class="td-it">Intenso</td></tr>
+
+        <tr class="cat-header"><td colspan="6"><span class="cat-dot" style="background:#b8a06a"></span>Colour · 색상</td></tr>
+        <tr><td class="td-no">6</td><td class="td-ko">연한 볏짚색</td><td class="td-en">Pale straw</td><td class="td-fr">Paille pâle</td><td class="td-de">Blassstroh</td><td class="td-it">Paglierino pallido</td></tr>
+        <tr><td class="td-no">7</td><td class="td-ko">볏짚색</td><td class="td-en">Straw</td><td class="td-fr">Paille</td><td class="td-de">Strohgelb</td><td class="td-it">Paglierino</td></tr>
+        <tr><td class="td-no">8</td><td class="td-ko">레몬 옐로우</td><td class="td-en">Lemon</td><td class="td-fr">Jaune citron</td><td class="td-de">Zitronengelb</td><td class="td-it">Giallo limone</td></tr>
+        <tr><td class="td-no">9</td><td class="td-ko">황록색</td><td class="td-en">Green-tinged</td><td class="td-fr">Jaune-vert</td><td class="td-de">Grünlich-gelb</td><td class="td-it">Giallo verdognolo</td></tr>
+        <tr><td class="td-no">10</td><td class="td-ko">황금색</td><td class="td-en">Gold</td><td class="td-fr">Doré</td><td class="td-de">Goldgelb</td><td class="td-it">Giallo dorato</td></tr>
+        <tr><td class="td-no">11</td><td class="td-ko">호박색</td><td class="td-en">Amber</td><td class="td-fr">Ambré</td><td class="td-de">Bernsteinfarben</td><td class="td-it">Ambrato</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- STEP 2: NOSE -->
+  <div class="sat-step">
+    <div class="step-num step-num-w">2</div>
+    <div class="step-title">Nose · 향</div>
+    <div class="step-rule"></div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th class="th-no">#</th><th>한국어</th><th>English</th><th>Français</th><th>Deutsch</th><th>Italiano</th>
+      </tr></thead>
+      <tbody>
+        <tr class="cat-header"><td colspan="6"><span class="cat-dot" style="background:#b8a06a"></span>Condition · 상태</td></tr>
+        <tr><td class="td-no">1</td><td class="td-ko">결함 없음</td><td class="td-en">Clean</td><td class="td-fr">Net</td><td class="td-de">Sauber</td><td class="td-it">Pulito</td></tr>
+        <tr><td class="td-no">2</td><td class="td-ko">결함 있음</td><td class="td-en">Unclean / Faulty</td><td class="td-fr">Défectueux</td><td class="td-de">Fehlerhaft</td><td class="td-it">Difettoso</td></tr>
+
+        <tr class="cat-header"><td colspan="6"><span class="cat-dot" style="background:#b8a06a"></span>Intensity · 향의 강도</td></tr>
+        <tr><td class="td-no">3</td><td class="td-ko">가벼운</td><td class="td-en">Light</td><td class="td-fr">Léger</td><td class="td-de">Leicht</td><td class="td-it">Leggero</td></tr>
+        <tr><td class="td-no">4</td><td class="td-ko">중간</td><td class="td-en">Medium</td><td class="td-fr">Moyen</td><td class="td-de">Mittel</td><td class="td-it">Medio</td></tr>
+        <tr><td class="td-no">5</td><td class="td-ko">강한</td><td class="td-en">Pronounced</td><td class="td-fr">Prononcé</td><td class="td-de">Ausgeprägt</td><td class="td-it">Pronunciato</td></tr>
+
+        <tr class="cat-header"><td colspan="6"><span class="cat-dot" style="background:#b8a06a"></span>Aroma: Fruit · 과일향</td></tr>
+        <tr><td class="td-no">6</td><td class="td-ko">레몬</td><td class="td-en">Lemon</td><td class="td-fr">Citron</td><td class="td-de">Zitrone</td><td class="td-it">Limone</td></tr>
+        <tr><td class="td-no">7</td><td class="td-ko">라임</td><td class="td-en">Lime</td><td class="td-fr">Citron vert</td><td class="td-de">Limette</td><td class="td-it">Lime</td></tr>
+        <tr><td class="td-no">8</td><td class="td-ko">그레이프프루트</td><td class="td-en">Grapefruit</td><td class="td-fr">Pamplemousse</td><td class="td-de">Grapefruit</td><td class="td-it">Pompelmo</td></tr>
+        <tr><td class="td-no">9</td><td class="td-ko">사과</td><td class="td-en">Apple</td><td class="td-fr">Pomme</td><td class="td-de">Apfel</td><td class="td-it">Mela</td></tr>
+        <tr><td class="td-no">10</td><td class="td-ko">배</td><td class="td-en">Pear</td><td class="td-fr">Poire</td><td class="td-de">Birne</td><td class="td-it">Pera</td></tr>
+        <tr><td class="td-no">11</td><td class="td-ko">복숭아</td><td class="td-en">Peach</td><td class="td-fr">Pêche</td><td class="td-de">Pfirsich</td><td class="td-it">Pesca</td></tr>
+        <tr><td class="td-no">12</td><td class="td-ko">살구</td><td class="td-en">Apricot</td><td class="td-fr">Abricot</td><td class="td-de">Aprikose</td><td class="td-it">Albicocca</td></tr>
+        <tr><td class="td-no">13</td><td class="td-ko">파인애플</td><td class="td-en">Pineapple</td><td class="td-fr">Ananas</td><td class="td-de">Ananas</td><td class="td-it">Ananas</td></tr>
+        <tr><td class="td-no">14</td><td class="td-ko">리치</td><td class="td-en">Lychee</td><td class="td-fr">Litchi</td><td class="td-de">Litschi</td><td class="td-it">Litchi</td></tr>
+        <tr><td class="td-no">15</td><td class="td-ko">멜론</td><td class="td-en">Melon</td><td class="td-fr">Melon</td><td class="td-de">Melone</td><td class="td-it">Melone</td></tr>
+
+        <tr class="cat-header"><td colspan="6"><span class="cat-dot" style="background:#b8a06a"></span>Aroma: Floral &amp; Herbal · 꽃·식물향</td></tr>
+        <tr><td class="td-no">16</td><td class="td-ko">아카시아</td><td class="td-en">Acacia</td><td class="td-fr">Acacia</td><td class="td-de">Akazie</td><td class="td-it">Acacia</td></tr>
+        <tr><td class="td-no">17</td><td class="td-ko">재스민</td><td class="td-en">Jasmine</td><td class="td-fr">Jasmin</td><td class="td-de">Jasmin</td><td class="td-it">Gelsomino</td></tr>
+        <tr><td class="td-no">18</td><td class="td-ko">오렌지꽃</td><td class="td-en">Orange blossom</td><td class="td-fr">Fleur d'oranger</td><td class="td-de">Orangenblüte</td><td class="td-it">Fiori d'arancio</td></tr>
+        <tr><td class="td-no">19</td><td class="td-ko">장미</td><td class="td-en">Rose</td><td class="td-fr">Rose</td><td class="td-de">Rose</td><td class="td-it">Rosa</td></tr>
+        <tr><td class="td-no">20</td><td class="td-ko">허브</td><td class="td-en">Herbal</td><td class="td-fr">Herbacé</td><td class="td-de">Kräuterig</td><td class="td-it">Erbaceo</td></tr>
+        <tr><td class="td-no">21</td><td class="td-ko">민트</td><td class="td-en">Mint</td><td class="td-fr">Menthe</td><td class="td-de">Minze</td><td class="td-it">Menta</td></tr>
+        <tr><td class="td-no">22</td><td class="td-ko">풀냄새</td><td class="td-en">Grassy</td><td class="td-fr">Herbeux</td><td class="td-de">Grasig</td><td class="td-it">Erboso</td></tr>
+
+        <tr class="cat-header"><td colspan="6"><span class="cat-dot" style="background:#b8a06a"></span>Aroma: Oak &amp; Mineral · 오크·광물향</td></tr>
+        <tr><td class="td-no">23</td><td class="td-ko">바닐라</td><td class="td-en">Vanilla</td><td class="td-fr">Vanille</td><td class="td-de">Vanille</td><td class="td-it">Vaniglia</td></tr>
+        <tr><td class="td-no">24</td><td class="td-ko">버터</td><td class="td-en">Butter</td><td class="td-fr">Beurre</td><td class="td-de">Butter</td><td class="td-it">Burro</td></tr>
+        <tr><td class="td-no">25</td><td class="td-ko">헤이즐넛</td><td class="td-en">Hazelnut</td><td class="td-fr">Noisette</td><td class="td-de">Haselnuss</td><td class="td-it">Nocciola</td></tr>
+        <tr><td class="td-no">26</td><td class="td-ko">토스트</td><td class="td-en">Toast</td><td class="td-fr">Grillé</td><td class="td-de">Geröstet</td><td class="td-it">Tostato</td></tr>
+        <tr><td class="td-no">27</td><td class="td-ko">부싯돌</td><td class="td-en">Flint / Flinty</td><td class="td-fr">Silex</td><td class="td-de">Feuerstein</td><td class="td-it">Selce</td></tr>
+        <tr><td class="td-no">28</td><td class="td-ko">백악질</td><td class="td-en">Chalky</td><td class="td-fr">Crayeux</td><td class="td-de">Kreidig</td><td class="td-it">Gessoso</td></tr>
+        <tr><td class="td-no">29</td><td class="td-ko">석유 (페트롤)</td><td class="td-en">Petrol</td><td class="td-fr">Pétrolé</td><td class="td-de">Petroleum</td><td class="td-it">Petrolio</td></tr>
+
+        <tr class="cat-header"><td colspan="6"><span class="cat-dot" style="background:#b8a06a"></span>Development · 발전 단계</td></tr>
+        <tr><td class="td-no">30</td><td class="td-ko">영한 (1차 아로마)</td><td class="td-en">Youthful / Primary</td><td class="td-fr">Jeune / Primaire</td><td class="td-de">Jung / Primär</td><td class="td-it">Giovane / Primario</td></tr>
+        <tr><td class="td-no">31</td><td class="td-ko">발전 중 (2차 아로마)</td><td class="td-en">Developing / Secondary</td><td class="td-fr">En évolution / Secondaire</td><td class="td-de">Entwickelnd / Sekundär</td><td class="td-it">In evoluzione / Secondario</td></tr>
+        <tr><td class="td-no">32</td><td class="td-ko">성숙한 (3차 부케)</td><td class="td-en">Mature / Tertiary (Bouquet)</td><td class="td-fr">Évolué / Tertiaire (Bouquet)</td><td class="td-de">Reif / Tertiär (Bouquet)</td><td class="td-it">Maturo / Terziario (Bouquet)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- STEP 3: PALATE -->
+  <div class="sat-step">
+    <div class="step-num step-num-w">3</div>
+    <div class="step-title">Palate · 미각</div>
+    <div class="step-rule"></div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th class="th-no">#</th><th>한국어</th><th>English</th><th>Français</th><th>Deutsch</th><th>Italiano</th>
+      </tr></thead>
+      <tbody>
+        <tr class="cat-header"><td colspan="6"><span class="cat-dot" style="background:#b8a06a"></span>Sweetness · 당도</td></tr>
+        <tr><td class="td-no">1</td><td class="td-ko">드라이</td><td class="td-en">Dry</td><td class="td-fr">Sec</td><td class="td-de">Trocken</td><td class="td-it">Secco</td></tr>
+        <tr><td class="td-no">2</td><td class="td-ko">약간 드라이</td><td class="td-en">Off-dry</td><td class="td-fr">Demi-sec</td><td class="td-de">Halbtrocken</td><td class="td-it">Abboccato</td></tr>
+        <tr><td class="td-no">3</td><td class="td-ko">미디엄 드라이</td><td class="td-en">Medium-dry</td><td class="td-fr">Légèrement moelleux</td><td class="td-de">Feinherb</td><td class="td-it">Semisecco</td></tr>
+        <tr><td class="td-no">4</td><td class="td-ko">미디엄 스위트</td><td class="td-en">Medium-sweet</td><td class="td-fr">Moelleux</td><td class="td-de">Lieblich</td><td class="td-it">Amabile</td></tr>
+        <tr><td class="td-no">5</td><td class="td-ko">스위트</td><td class="td-en">Sweet</td><td class="td-fr">Doux</td><td class="td-de">Süß</td><td class="td-it">Dolce</td></tr>
+        <tr><td class="td-no">6</td><td class="td-ko">매우 달콤한</td><td class="td-en">Luscious</td><td class="td-fr">Liquoreux</td><td class="td-de">Süßreich</td><td class="td-it">Dolcissimo</td></tr>
+
+        <tr class="cat-header"><td colspan="6"><span class="cat-dot" style="background:#b8a06a"></span>Acidity · 산도</td></tr>
+        <tr><td class="td-no">7</td><td class="td-ko">낮은 산도</td><td class="td-en">Low</td><td class="td-fr">Faible</td><td class="td-de">Niedrig</td><td class="td-it">Bassa</td></tr>
+        <tr><td class="td-no">8</td><td class="td-ko">중간 산도 (낮음)</td><td class="td-en">Medium(−)</td><td class="td-fr">Moyen(−)</td><td class="td-de">Mittel(−)</td><td class="td-it">Medio(−)</td></tr>
+        <tr><td class="td-no">9</td><td class="td-ko">중간 산도</td><td class="td-en">Medium</td><td class="td-fr">Moyen</td><td class="td-de">Mittel</td><td class="td-it">Medio</td></tr>
+        <tr><td class="td-no">10</td><td class="td-ko">중간 산도 (높음)</td><td class="td-en">Medium(+)</td><td class="td-fr">Moyen(+)</td><td class="td-de">Mittel(+)</td><td class="td-it">Medio(+)</td></tr>
+        <tr><td class="td-no">11</td><td class="td-ko">높은 산도</td><td class="td-en">High</td><td class="td-fr">Élevée</td><td class="td-de">Hoch</td><td class="td-it">Alta</td></tr>
+
+        <tr class="cat-header"><td colspan="6"><span class="cat-dot" style="background:#b8a06a"></span>Alcohol · 알코올</td></tr>
+        <tr><td class="td-no">12</td><td class="td-ko">낮음 (11% 미만)</td><td class="td-en">Low (&lt;11%)</td><td class="td-fr">Faible (&lt;11%)</td><td class="td-de">Niedrig (&lt;11%)</td><td class="td-it">Basso (&lt;11%)</td></tr>
+        <tr><td class="td-no">13</td><td class="td-ko">중간 (11–13.9%)</td><td class="td-en">Medium (11–13.9%)</td><td class="td-fr">Moyen (11–13.9%)</td><td class="td-de">Mittel (11–13.9%)</td><td class="td-it">Medio (11–13.9%)</td></tr>
+        <tr><td class="td-no">14</td><td class="td-ko">높음 (14% 이상)</td><td class="td-en">High (14%+)</td><td class="td-fr">Élevé (14%+)</td><td class="td-de">Hoch (14%+)</td><td class="td-it">Alto (14%+)</td></tr>
+
+        <tr class="cat-header"><td colspan="6"><span class="cat-dot" style="background:#b8a06a"></span>Body · 바디</td></tr>
+        <tr><td class="td-no">15</td><td class="td-ko">라이트 바디</td><td class="td-en">Light-bodied</td><td class="td-fr">Léger</td><td class="td-de">Leichter Körper</td><td class="td-it">Corpo leggero</td></tr>
+        <tr><td class="td-no">16</td><td class="td-ko">미디엄 바디</td><td class="td-en">Medium-bodied</td><td class="td-fr">Moyen corps</td><td class="td-de">Mittlerer Körper</td><td class="td-it">Corpo medio</td></tr>
+        <tr><td class="td-no">17</td><td class="td-ko">풀 바디</td><td class="td-en">Full-bodied</td><td class="td-fr">Corsé</td><td class="td-de">Voller Körper</td><td class="td-it">Corpo pieno</td></tr>
+
+        <tr class="cat-header"><td colspan="6"><span class="cat-dot" style="background:#b8a06a"></span>Flavour Characteristics · 미각 풍미</td></tr>
+        <tr><td class="td-no">18</td><td class="td-ko">상큼한</td><td class="td-en">Crisp</td><td class="td-fr">Croquant</td><td class="td-de">Knackig</td><td class="td-it">Fresco e vivace</td></tr>
+        <tr><td class="td-no">19</td><td class="td-ko">크리미한</td><td class="td-en">Creamy</td><td class="td-fr">Crémeux</td><td class="td-de">Cremig</td><td class="td-it">Cremoso</td></tr>
+        <tr><td class="td-no">20</td><td class="td-ko">오일리한</td><td class="td-en">Oily</td><td class="td-fr">Onctueux</td><td class="td-de">Ölig</td><td class="td-it">Oleoso</td></tr>
+        <tr><td class="td-no">21</td><td class="td-ko">미네랄한</td><td class="td-en">Mineral</td><td class="td-fr">Minéral</td><td class="td-de">Mineralisch</td><td class="td-it">Minerale</td></tr>
+
+        <tr class="cat-header"><td colspan="6"><span class="cat-dot" style="background:#b8a06a"></span>Finish · 여운</td></tr>
+        <tr><td class="td-no">22</td><td class="td-ko">짧은 여운 (3초 미만)</td><td class="td-en">Short (&lt;3 sec)</td><td class="td-fr">Courte (&lt;3 sec)</td><td class="td-de">Kurz (&lt;3 Sek.)</td><td class="td-it">Corto (&lt;3 sec)</td></tr>
+        <tr><td class="td-no">23</td><td class="td-ko">중간 여운 (3–5초)</td><td class="td-en">Medium (3–5 sec)</td><td class="td-fr">Moyenne (3–5 sec)</td><td class="td-de">Mittel (3–5 Sek.)</td><td class="td-it">Medio (3–5 sec)</td></tr>
+        <tr><td class="td-no">24</td><td class="td-ko">긴 여운 (5초 이상)</td><td class="td-en">Long (5+ sec)</td><td class="td-fr">Longue (5+ sec)</td><td class="td-de">Lang (5+ Sek.)</td><td class="td-it">Lungo (5+ sec)</td></tr>
+        <tr><td class="td-no">25</td><td class="td-ko">깔끔한</td><td class="td-en">Clean</td><td class="td-fr">Net</td><td class="td-de">Sauber</td><td class="td-it">Pulito</td></tr>
+        <tr><td class="td-no">26</td><td class="td-ko">미네랄 여운</td><td class="td-en">Mineral</td><td class="td-fr">Minérale</td><td class="td-de">Mineralisch</td><td class="td-it">Minerale</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- STEP 4: CONCLUSIONS -->
+  <div class="sat-step">
+    <div class="step-num step-num-w">4</div>
+    <div class="step-title">Conclusions · 종합 평가</div>
+    <div class="step-rule"></div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th class="th-no">#</th><th>한국어</th><th>English</th><th>Français</th><th>Deutsch</th><th>Italiano</th>
+      </tr></thead>
+      <tbody>
+        <tr class="cat-header"><td colspan="6"><span class="cat-dot" style="background:#b8a06a"></span>Quality Level · 품질 등급</td></tr>
+        <tr><td class="td-no">1</td><td class="td-ko">불량</td><td class="td-en">Faulty</td><td class="td-fr">Défectueux</td><td class="td-de">Fehlerhaft</td><td class="td-it">Difettoso</td></tr>
+        <tr><td class="td-no">2</td><td class="td-ko">보통</td><td class="td-en">Poor</td><td class="td-fr">Médiocre</td><td class="td-de">Mangelhaft</td><td class="td-it">Scarso</td></tr>
+        <tr><td class="td-no">3</td><td class="td-ko">acceptable</td><td class="td-en">Acceptable</td><td class="td-fr">Acceptable</td><td class="td-de">Akzeptabel</td><td class="td-it">Accettabile</td></tr>
+        <tr><td class="td-no">4</td><td class="td-ko">좋은</td><td class="td-en">Good</td><td class="td-fr">Bon</td><td class="td-de">Gut</td><td class="td-it">Buono</td></tr>
+        <tr><td class="td-no">5</td><td class="td-ko">매우 좋은</td><td class="td-en">Very Good</td><td class="td-fr">Très bon</td><td class="td-de">Sehr gut</td><td class="td-it">Molto buono</td></tr>
+        <tr><td class="td-no">6</td><td class="td-ko">탁월한</td><td class="td-en">Outstanding</td><td class="td-fr">Exceptionnel</td><td class="td-de">Hervorragend</td><td class="td-it">Eccellente</td></tr>
+
+        <tr class="cat-header"><td colspan="6"><span class="cat-dot" style="background:#b8a06a"></span>Ageing Potential · 숙성 가능성</td></tr>
+        <tr><td class="td-no">7</td><td class="td-ko">지금 마셔야 함</td><td class="td-en">Drink now</td><td class="td-fr">À boire maintenant</td><td class="td-de">Jetzt trinken</td><td class="td-it">Da bere ora</td></tr>
+        <tr><td class="td-no">8</td><td class="td-ko">숙성 가능</td><td class="td-en">Can age</td><td class="td-fr">Peut vieillir</td><td class="td-de">Kann reifen</td><td class="td-it">Può invecchiare</td></tr>
+        <tr><td class="td-no">9</td><td class="td-ko">아직 이름</td><td class="td-en">Not ready</td><td class="td-fr">Pas prêt</td><td class="td-de">Noch nicht bereit</td><td class="td-it">Non ancora pronto</td></tr>
+        <tr><td class="td-no">10</td><td class="td-ko">너무 오래됨</td><td class="td-en">Too old</td><td class="td-fr">Trop vieux</td><td class="td-de">Zu alt</td><td class="td-it">Troppo vecchio</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     RED WINE
+════════════════════════════════════════ -->
+<div class="section">
+  <div class="wine-header">
+    <span class="dot dot-r"></span>
+    <span class="wine-title">레드 와인 · Red Wine · Vin Rouge · Rotwein · Vino Rosso</span>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="sat-step">
+    <div class="step-num step-num-r">1</div>
+    <div class="step-title">Appearance · 외관</div>
+    <div class="step-rule"></div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th class="th-no">#</th><th>한국어</th><th>English</th><th>Français</th><th>Deutsch</th><th>Italiano</th>
+      </tr></thead>
+      <tbody>
+        <tr class="cat-header"><td colspan="6"><span class="cat-dot" style="background:#8b2635"></span>Clarity · 맑음</td></tr>
+        <tr><td class="td-no">1</td><td class="td-ko">맑은</td><td class="td-en">Clear</td><td class="td-fr">Limpide</td><td class="td-de">Klar</td><td class="td-it">Limpido</td></tr>
+        <tr><td class="td-no">2</td><td class="td-ko">탁한</td><td class="td-en">Hazy / Cloudy</td><td class="td-fr">Trouble</td><td class="td-de">Trüb</td><td class="td-it">Torbido</td></tr>
+
+        <tr class="cat-header"><td colspan="6"><span class="cat-dot" style="background:#8b2635"></span>Intensity · 색의 농도</td></tr>
+        <tr><td class="td-no">3</td><td class="td-ko">옅은</td><td class="td-en">Pale</td><td class="td-fr">Pâle</td><td class="td-de">Blass</td><td class="td-it">Pallido</td></tr>
+        <tr><td class="td-no">4</td><td class="td-ko">중간</td><td class="td-en">Medium</td><td class="td-fr">Moyen</td><td class="td-de">Mittel</td><td class="td-it">Medio</td></tr>
+        <tr><td class="td-no">5</td><td class="td-ko">진한</td><td class="td-en">Deep</td><td class="td-fr">Profond</td><td class="td-de">Tief</td><td class="td-it">Intenso</td></tr>
+
+        <tr class="cat-header"><td colspan="6"><span class="cat-dot" style="background:#8b2635"></span>Colour · 색상</td></tr>
+        <tr><td class="td-no">6</td><td class="td-ko">선명한 루비</td><td class="td-en">Bright ruby</td><td class="td-fr">Rubis vif</td><td class="td-de">Leuchtendes Rubinrot</td><td class="td-it">Rubino brillante</td></tr>
+        <tr><td class="td-no">7</td><td class="td-ko">루비</td><td class="td-en">Ruby</td><td class="td-fr">Rubis</td><td class="td-de">Rubinrot</td><td class="td-it">Rubino</td></tr>
+        <tr><td class="td-no">8</td><td class="td-ko">가넷</td><td class="td-en">Garnet</td><td class="td-fr">Grenat</td><td class="td-de">Granatrot</td><td class="td-it">Granato</td></tr>
+        <tr><td class="td-no">9</td><td class="td-ko">자주빛</td><td class="td-en">Purple</td><td class="td-fr">Pourpre</td><td class="td-de">Purpurrot</td><td class="td-it">Porpora</td></tr>
+        <tr><td class="td-no">10</td><td class="td-ko">진한 자주</td><td class="td-en">Deep violet</td><td class="td-fr">Violet intense</td><td class="td-de">Tiefviolett</td><td class="td-it">Viola intenso</td></tr>
+        <tr><td class="td-no">11</td><td class="td-ko">벽돌색</td><td class="td-en">Brick</td><td class="td-fr">Tuilé</td><td class="td-de">Ziegelrot</td><td class="td-it">Rosso mattone</td></tr>
+        <tr><td class="td-no">12</td><td class="td-ko">오렌지 림</td><td class="td-en">Orange rim</td><td class="td-fr">Reflets orangés</td><td class="td-de">Orangefarbener Rand</td><td class="td-it">Riflessi arancioni</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="sat-step">
+    <div class="step-num step-num-r">2</div>
+    <div class="step-title">Nose · 향</div>
+    <div class="step-rule"></div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th class="th-no">#</th><th>한국어</th><th>English</th><th>Français</th><th>Deutsch</th><th>Italiano</th>
+      </tr></thead>
+      <tbody>
+        <tr class="cat-header"><td colspan="6"><span class="cat-dot" style="background:#8b2635"></span>Condition · 상태</td></tr>
+        <tr><td class="td-no">1</td><td class="td-ko">결함 없음</td><td class="td-en">Clean</td><td class="td-fr">Net</td><td class="td-de">Sauber</td><td class="td-it">Pulito</td></tr>
+        <tr><td class="td-no">2</td><td class="td-ko">결함 있음</td><td class="td-en">Unclean / Faulty</td><td class="td-fr">Défectueux</td><td class="td-de">Fehlerhaft</td><td class="td-it">Difettoso</td></tr>
+
+        <tr class="cat-header"><td colspan="6"><span class="cat-dot" style="background:#8b2635"></span>Intensity · 향의 강도</td></tr>
+        <tr><td class="td-no">3</td><td class="td-ko">가벼운</td><td class="td-en">Light</td><td class="td-fr">Léger</td><td class="td-de">Leicht</td><td class="td-it">Leggero</td></tr>
+        <tr><td class="td-no">4</td><td class="td-ko">중간</td><td class="td-en">Medium</td><td class="td-fr">Moyen</td><td class="td-de">Mittel</td><td class="td-it">Medio</td></tr>
+        <tr><td class="td-no">5</td><td class="td-ko">강한</td><td class="td-en">Pronounced</td><td class="td-fr">Prononcé</td><td class="td-de">Ausgeprägt</td><td class="td-it">Pronunciato</td></tr>
+
+        <tr class="cat-header"><td colspan="6"><span class="cat-dot" style="background:#8b2635"></span>Aroma: Fruit · 과일향</td></tr>
+        <tr><td class="td-no">6</td><td class="td-ko">체리</td><td class="td-en">Cherry</td><td class="td-fr">Cerise</td><td class="td-de">Kirsche</td><td class="td-it">Ciliegia</td></tr>
+        <tr><td class="td-no">7</td><td class="td-ko">다크 체리</td><td class="td-en">Dark cherry</td><td class="td-fr">Griotte</td><td class="td-de">Dunkle Kirsche</td><td class="td-it">Ciliegia nera</td></tr>
+        <tr><td class="td-no">8</td><td class="td-ko">라즈베리</td><td class="td-en">Raspberry</td><td class="td-fr">Framboise</td><td class="td-de">Himbeere</td><td class="td-it">Lampone</td></tr>
+        <tr><td class="td-no">9</td><td class="td-ko">블랙베리</td><td class="td-en">Blackberry</td><td class="td-fr">Mûre</td><td class="td-de">Brombeere</td><td class="td-it">Mora</td></tr>
+        <tr><td class="td-no">10</td><td class="td-ko">블루베리</td><td class="td-en">Blueberry</td><td class="td-fr">Myrtille</td><td class="td-de">Heidelbeere</td><td class="td-it">Mirtillo</td></tr>
+        <tr><td class="td-no">11</td><td class="td-ko">자두</td><td class="td-en">Plum</td><td class="td-fr">Prune</td><td class="td-de">Pflaume</td><td class="td-it">Prugna</td></tr>
+        <tr><td class="td-no">12</td><td class="td-ko">카시스</td><td class="td-en">Blackcurrant</td><td class="td-fr">Cassis</td><td class="td-de">Schwarze Johannisbeere</td><td class="td-it">Ribes nero</td></tr>
+        <tr><td class="td-no">13</td><td class="td-ko">건포도</td><td class="td-en">Raisin</td><td class="td-fr">Raisin sec</td><td class="td-de">Rosine</td><td class="td-it">Uvetta</td></tr>
+        <tr><td class="td-no">14</td><td class="td-ko">무화과</td><td class="td-en">Fig</td><td class="td-fr">Figue</td><td class="td-de">Feige</td><td class="td-it">Fico</td></tr>
+
+        <tr class="cat-header"><td colspan="6"><span class="cat-dot" style="background:#8b2635"></span>Aroma: Spice &amp; Earthy · 향신료·흙향</td></tr>
+        <tr><td class="td-no">15</td><td class="td-ko">후추</td><td class="td-en">Black pepper</td><td class="td-fr">Poivre noir</td><td class="td-de">Schwarzer Pfeffer</td><td class="td-it">Pepe nero</td></tr>
+        <tr><td class="td-no">16</td><td class="td-ko">계피</td><td class="td-en">Cinnamon</td><td class="td-fr">Cannelle</td><td class="td-de">Zimt</td><td class="td-it">Cannella</td></tr>
+        <tr><td class="td-no">17</td><td class="td-ko">정향</td><td class="td-en">Clove</td><td class="td-fr">Clou de girofle</td><td class="td-de">Nelke</td><td class="td-it">Chiodo di garofano</td></tr>
+        <tr><td class="td-no">18</td><td class="td-ko">감초</td><td class="td-en">Licorice</td><td class="td-fr">Réglisse</td><td class="td-de">Lakritze</td><td class="td-it">Liquirizia</td></tr>
+        <tr><td class="td-no">19</td><td class="td-ko">흙냄새</td><td class="td-en">Earthy</td><td class="td-fr">Terreux</td><td class="td-de">Erdig</td><td class="td-it">Terroso</td></tr>
+        <tr><td class="td-no">20</td><td class="td-ko">버섯</td><td class="td-en">Mushroom</td><td class="td-fr">Champignon</td><td class="td-de">Pilz</td><td class="td-it">Fungo</td></tr>
+        <tr><td class="td-no">21</td><td class="td-ko">트러플</td><td class="td-en">Truffle</td><td class="td-fr">Truffe</td><td class="td-de">Trüffel</td><td class="td-it">Tartufo</td></tr>
+        <tr><td class="td-no">22</td><td class="td-ko">가죽</td><td class="td-en">Leather</td><td class="td-fr">Cuir</td><td class="td-de">Leder</td><td class="td-it">Cuoio</td></tr>
+        <tr><td class="td-no">23</td><td class="td-ko">담배</td><td class="td-en">Tobacco</td><td class="td-fr">Tabac</td><td class="td-de">Tabak</td><td class="td-it">Tabacco</td></tr>
+
+        <tr class="cat-header"><td colspan="6"><span class="cat-dot" style="background:#8b2635"></span>Aroma: Oak &amp; Aged · 오크·숙성향</td></tr>
+        <tr><td class="td-no">24</td><td class="td-ko">바닐라</td><td class="td-en">Vanilla</td><td class="td-fr">Vanille</td><td class="td-de">Vanille</td><td class="td-it">Vaniglia</td></tr>
+        <tr><td class="td-no">25</td><td class="td-ko">삼나무</td><td class="td-en">Cedar</td><td class="td-fr">Cèdre</td><td class="td-de">Zedernholz</td><td class="td-it">Cedro</td></tr>
+        <tr><td class="td-no">26</td><td class="td-ko">초콜릿</td><td class="td-en">Chocolate</td><td class="td-fr">Chocolat</td><td class="td-de">Schokolade</td><td class="td-it">Cioccolato</td></tr>
+        <tr><td class="td-no">27</td><td class="td-ko">커피·에스프레소</td><td class="td-en">Coffee / Espresso</td><td class="td-fr">Café / Expresso</td><td class="td-de">Kaffee / Espresso</td><td class="td-it">Caffè / Espresso</td></tr>
+        <tr><td class="td-no">28</td><td class="td-ko">훈연</td><td class="td-en">Smoky</td><td class="td-fr">Fumé</td><td class="td-de">Rauchig</td><td class="td-it">Affumicato</td></tr>
+        <tr><td class="td-no">29</td><td class="td-ko">토스트</td><td class="td-en">Toasty</td><td class="td-fr">Grillé</td><td class="td-de">Geröstet</td><td class="td-it">Tostato</td></tr>
+        <tr><td class="td-no">30</td><td class="td-ko">코코아</td><td class="td-en">Cocoa</td><td class="td-fr">Cacao</td><td class="td-de">Kakao</td><td class="td-it">Cacao</td></tr>
+
+        <tr class="cat-header"><td colspan="6"><span class="cat-dot" style="background:#8b2635"></span>Development · 발전 단계</td></tr>
+        <tr><td class="td-no">31</td><td class="td-ko">영한 (1차 아로마)</td><td class="td-en">Youthful / Primary</td><td class="td-fr">Jeune / Primaire</td><td class="td-de">Jung / Primär</td><td class="td-it">Giovane / Primario</td></tr>
+        <tr><td class="td-no">32</td><td class="td-ko">발전 중 (2차 아로마)</td><td class="td-en">Developing / Secondary</td><td class="td-fr">En évolution / Secondaire</td><td class="td-de">Entwickelnd / Sekundär</td><td class="td-it">In evoluzione / Secondario</td></tr>
+        <tr><td class="td-no">33</td><td class="td-ko">성숙한 (3차 부케)</td><td class="td-en">Mature / Tertiary (Bouquet)</td><td class="td-fr">Évolué / Tertiaire (Bouquet)</td><td class="td-de">Reif / Tertiär (Bouquet)</td><td class="td-it">Maturo / Terziario (Bouquet)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="sat-step">
+    <div class="step-num step-num-r">3</div>
+    <div class="step-title">Palate · 미각</div>
+    <div class="step-rule"></div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th class="th-no">#</th><th>한국어</th><th>English</th><th>Français</th><th>Deutsch</th><th>Italiano</th>
+      </tr></thead>
+      <tbody>
+        <tr class="cat-header"><td colspan="6"><span class="cat-dot" style="background:#8b2635"></span>Sweetness · 당도</td></tr>
+        <tr><td class="td-no">1</td><td class="td-ko">드라이</td><td class="td-en">Dry</td><td class="td-fr">Sec</td><td class="td-de">Trocken</td><td class="td-it">Secco</td></tr>
+        <tr><td class="td-no">2</td><td class="td-ko">약간 드라이</td><td class="td-en">Off-dry</td><td class="td-fr">Demi-sec</td><td class="td-de">Halbtrocken</td><td class="td-it">Abboccato</td></tr>
+
+        <tr class="cat-header"><td colspan="6"><span class="cat-dot" style="background:#8b2635"></span>Acidity · 산도</td></tr>
+        <tr><td class="td-no">3</td><td class="td-ko">낮은 산도</td><td class="td-en">Low</td><td class="td-fr">Faible</td><td class="td-de">Niedrig</td><td class="td-it">Bassa</td></tr>
+        <tr><td class="td-no">4</td><td class="td-ko">중간 산도 (낮음)</td><td class="td-en">Medium(−)</td><td class="td-fr">Moyen(−)</td><td class="td-de">Mittel(−)</td><td class="td-it">Medio(−)</td></tr>
+        <tr><td class="td-no">5</td><td class="td-ko">중간 산도</td><td class="td-en">Medium</td><td class="td-fr">Moyen</td><td class="td-de">Mittel</td><td class="td-it">Medio</td></tr>
+        <tr><td class="td-no">6</td><td class="td-ko">중간 산도 (높음)</td><td class="td-en">Medium(+)</td><td class="td-fr">Moyen(+)</td><td class="td-de">Mittel(+)</td><td class="td-it">Medio(+)</td></tr>
+        <tr><td class="td-no">7</td><td class="td-ko">높은 산도</td><td class="td-en">High</td><td class="td-fr">Élevée</td><td class="td-de">Hoch</td><td class="td-it">Alta</td></tr>
+
+        <tr class="cat-header"><td colspan="6"><span class="cat-dot" style="background:#8b2635"></span>Tannin · 타닌 <span class="note note-red">레드 전용</span></td></tr>
+        <tr><td class="td-no">8</td><td class="td-ko">낮은 타닌</td><td class="td-en">Low</td><td class="td-fr">Faibles</td><td class="td-de">Niedrig</td><td class="td-it">Bassa</td></tr>
+        <tr><td class="td-no">9</td><td class="td-ko">중간 타닌 (낮음)</td><td class="td-en">Medium(−)</td><td class="td-fr">Moyen(−)</td><td class="td-de">Mittel(−)</td><td class="td-it">Medio(−)</td></tr>
+        <tr><td class="td-no">10</td><td class="td-ko">중간 타닌</td><td class="td-en">Medium</td><td class="td-fr">Moyen</td><td class="td-de">Mittel</td><td class="td-it">Medio</td></tr>
+        <tr><td class="td-no">11</td><td class="td-ko">중간 타닌 (높음)</td><td class="td-en">Medium(+)</td><td class="td-fr">Moyen(+)</td><td class="td-de">Mittel(+)</td><td class="td-it">Medio(+)</td></tr>
+        <tr><td class="td-no">12</td><td class="td-ko">높은 타닌</td><td class="td-en">High</td><td class="td-fr">Élevés</td><td class="td-de">Hoch</td><td class="td-it">Alta</td></tr>
+        <tr><td class="td-no">13</td><td class="td-ko">부드러운</td><td class="td-en">Soft / Velvety</td><td class="td-fr">Souple / Velouté</td><td class="td-de">Weich / Samtig</td><td class="td-it">Morbido / Vellutato</td></tr>
+        <tr><td class="td-no">14</td><td class="td-ko">실키한</td><td class="td-en">Silky</td><td class="td-fr">Soyeux</td><td class="td-de">Seidig</td><td class="td-it">Setoso</td></tr>
+        <tr><td class="td-no">15</td><td class="td-ko">단단한</td><td class="td-en">Firm</td><td class="td-fr">Ferme</td><td class="td-de">Fest</td><td class="td-it">Saldo</td></tr>
+        <tr><td class="td-no">16</td><td class="td-ko">거친·떫은</td><td class="td-en">Grippy / Astringent</td><td class="td-fr">Mordant / Astringent</td><td class="td-de">Adstringierend</td><td class="td-it">Astringente</td></tr>
+        <tr><td class="td-no">17</td><td class="td-ko">잘 익은 타닌</td><td class="td-en">Ripe tannins</td><td class="td-fr">Tanins mûrs</td><td class="td-de">Reife Tannine</td><td class="td-it">Tannini maturi</td></tr>
+
+        <tr class="cat-header"><td colspan="6"><span class="cat-dot" style="background:#8b2635"></span>Alcohol · 알코올</td></tr>
+        <tr><td class="td-no">18</td><td class="td-ko">낮음 (11% 미만)</td><td class="td-en">Low (&lt;11%)</td><td class="td-fr">Faible (&lt;11%)</td><td class="td-de">Niedrig (&lt;11%)</td><td class="td-it">Basso (&lt;11%)</td></tr>
+        <tr><td class="td-no">19</td><td class="td-ko">중간 (11–13.9%)</td><td class="td-en">Medium (11–13.9%)</td><td class="td-fr">Moyen (11–13.9%)</td><td class="td-de">Mittel (11–13.9%)</td><td class="td-it">Medio (11–13.9%)</td></tr>
+        <tr><td class="td-no">20</td><td class="td-ko">높음 (14% 이상)</td><td class="td-en">High (14%+)</td><td class="td-fr">Élevé (14%+)</td><td class="td-de">Hoch (14%+)</td><td class="td-it">Alto (14%+)</td></tr>
+
+        <tr class="cat-header"><td colspan="6"><span class="cat-dot" style="background:#8b2635"></span>Body · 바디</td></tr>
+        <tr><td class="td-no">21</td><td class="td-ko">라이트 바디</td><td class="td-en">Light-bodied</td><td class="td-fr">Léger</td><td class="td-de">Leichter Körper</td><td class="td-it">Corpo leggero</td></tr>
+        <tr><td class="td-no">22</td><td class="td-ko">미디엄 바디</td><td class="td-en">Medium-bodied</td><td class="td-fr">Moyen corps</td><td class="td-de">Mittlerer Körper</td><td class="td-it">Corpo medio</td></tr>
+        <tr><td class="td-no">23</td><td class="td-ko">풀 바디</td><td class="td-en">Full-bodied</td><td class="td-fr">Corsé</td><td class="td-de">Voller Körper</td><td class="td-it">Corpo pieno</td></tr>
+
+        <tr class="cat-header"><td colspan="6"><span class="cat-dot" style="background:#8b2635"></span>Flavour Characteristics · 미각 풍미</td></tr>
+        <tr><td class="td-no">24</td><td class="td-ko">풍성한</td><td class="td-en">Lush / Generous</td><td class="td-fr">Généreux</td><td class="td-de">Üppig</td><td class="td-it">Generoso</td></tr>
+        <tr><td class="td-no">25</td><td class="td-ko">복잡한</td><td class="td-en">Complex</td><td class="td-fr">Complexe</td><td class="td-de">Komplex</td><td class="td-it">Complesso</td></tr>
+        <tr><td class="td-no">26</td><td class="td-ko">우아한</td><td class="td-en">Elegant</td><td class="td-fr">Élégant</td><td class="td-de">Elegant</td><td class="td-it">Elegante</td></tr>
+        <tr><td class="td-no">27</td><td class="td-ko">농축된</td><td class="td-en">Concentrated</td><td class="td-fr">Concentré</td><td class="td-de">Konzentriert</td><td class="td-it">Concentrato</td></tr>
+        <tr><td class="td-no">28</td><td class="td-ko">균형잡힌</td><td class="td-en">Balanced</td><td class="td-fr">Équilibré</td><td class="td-de">Ausgewogen</td><td class="td-it">Equilibrato</td></tr>
+
+        <tr class="cat-header"><td colspan="6"><span class="cat-dot" style="background:#8b2635"></span>Finish · 여운</td></tr>
+        <tr><td class="td-no">29</td><td class="td-ko">짧은 여운 (3초 미만)</td><td class="td-en">Short (&lt;3 sec)</td><td class="td-fr">Courte (&lt;3 sec)</td><td class="td-de">Kurz (&lt;3 Sek.)</td><td class="td-it">Corto (&lt;3 sec)</td></tr>
+        <tr><td class="td-no">30</td><td class="td-ko">중간 여운 (3–5초)</td><td class="td-en">Medium (3–5 sec)</td><td class="td-fr">Moyenne (3–5 sec)</td><td class="td-de">Mittel (3–5 Sek.)</td><td class="td-it">Medio (3–5 sec)</td></tr>
+        <tr><td class="td-no">31</td><td class="td-ko">긴 여운 (5초 이상)</td><td class="td-en">Long (5+ sec)</td><td class="td-fr">Longue (5+ sec)</td><td class="td-de">Lang (5+ Sek.)</td><td class="td-it">Lungo (5+ sec)</td></tr>
+        <tr><td class="td-no">32</td><td class="td-ko">따뜻한 마무리</td><td class="td-en">Warm finish</td><td class="td-fr">Finale chaleureuse</td><td class="td-de">Warmer Abgang</td><td class="td-it">Finale caldo</td></tr>
+        <tr><td class="td-no">33</td><td class="td-ko">향신료 여운</td><td class="td-en">Spicy finish</td><td class="td-fr">Finale épicée</td><td class="td-de">Würziger Abgang</td><td class="td-it">Finale speziato</td></tr>
+        <tr><td class="td-no">34</td><td class="td-ko">타닌 여운</td><td class="td-en">Tannic finish</td><td class="td-fr">Finale tannique</td><td class="td-de">Tannischer Abgang</td><td class="td-it">Finale tannico</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="sat-step">
+    <div class="step-num step-num-r">4</div>
+    <div class="step-title">Conclusions · 종합 평가</div>
+    <div class="step-rule"></div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th class="th-no">#</th><th>한국어</th><th>English</th><th>Français</th><th>Deutsch</th><th>Italiano</th>
+      </tr></thead>
+      <tbody>
+        <tr class="cat-header"><td colspan="6"><span class="cat-dot" style="background:#8b2635"></span>Quality Level · 품질 등급</td></tr>
+        <tr><td class="td-no">1</td><td class="td-ko">불량</td><td class="td-en">Faulty</td><td class="td-fr">Défectueux</td><td class="td-de">Fehlerhaft</td><td class="td-it">Difettoso</td></tr>
+        <tr><td class="td-no">2</td><td class="td-ko">보통 이하</td><td class="td-en">Poor</td><td class="td-fr">Médiocre</td><td class="td-de">Mangelhaft</td><td class="td-it">Scarso</td></tr>
+        <tr><td class="td-no">3</td><td class="td-ko">수용 가능</td><td class="td-en">Acceptable</td><td class="td-fr">Acceptable</td><td class="td-de">Akzeptabel</td><td class="td-it">Accettabile</td></tr>
+        <tr><td class="td-no">4</td><td class="td-ko">좋은</td><td class="td-en">Good</td><td class="td-fr">Bon</td><td class="td-de">Gut</td><td class="td-it">Buono</td></tr>
+        <tr><td class="td-no">5</td><td class="td-ko">매우 좋은</td><td class="td-en">Very Good</td><td class="td-fr">Très bon</td><td class="td-de">Sehr gut</td><td class="td-it">Molto buono</td></tr>
+        <tr><td class="td-no">6</td><td class="td-ko">탁월한</td><td class="td-en">Outstanding</td><td class="td-fr">Exceptionnel</td><td class="td-de">Hervorragend</td><td class="td-it">Eccellente</td></tr>
+
+        <tr class="cat-header"><td colspan="6"><span class="cat-dot" style="background:#8b2635"></span>Ageing Potential · 숙성 가능성</td></tr>
+        <tr><td class="td-no">7</td><td class="td-ko">지금 마셔야 함</td><td class="td-en">Drink now</td><td class="td-fr">À boire maintenant</td><td class="td-de">Jetzt trinken</td><td class="td-it">Da bere ora</td></tr>
+        <tr><td class="td-no">8</td><td class="td-ko">숙성 가능</td><td class="td-en">Can age</td><td class="td-fr">Peut vieillir</td><td class="td-de">Kann reifen</td><td class="td-it">Può invecchiare</td></tr>
+        <tr><td class="td-no">9</td><td class="td-ko">아직 이름</td><td class="td-en">Not ready</td><td class="td-fr">Pas encore prêt</td><td class="td-de">Noch nicht bereit</td><td class="td-it">Non ancora pronto</td></tr>
+        <tr><td class="td-no">10</td><td class="td-ko">너무 오래됨</td><td class="td-en">Too old</td><td class="td-fr">Trop vieux</td><td class="td-de">Zu alt</td><td class="td-it">Troppo vecchio</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<footer>
+  WSET SAT · Wine Tasting Lexicon &nbsp;·&nbsp; 한국어 · English · Français · Deutsch · Italiano
+</footer>
+
+</div>
+</body>
+</html>
